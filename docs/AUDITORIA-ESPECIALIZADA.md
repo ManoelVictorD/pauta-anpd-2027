@@ -35,3 +35,30 @@ entrou nesta correcao; o restante ja estava contemplado e foi conferido.
 | Coverage com threshold e mutacao com break | ratchet medido e break 100% agendado | `package.json`, `mutacao.yml` | inserido agora |
 | Falha de rede e API sombra A132 | injecao repetivel e inventario reconciliado | `tests/rede-inventario.test.js` | inserido agora |
 | Catalogo A57 a A64 | matriz viva no modelo de ameacas | `THREAT-MODEL.md` | inserido agora |
+
+## Auditoria especializada 2026-12-21 — CLS (AUD-04, Frente F)
+
+HEAD base relido ao vivo e snapshot sincronizado:
+`eda43198b3efc00138e6bafff6c71f127371b128` (relido de novo antes do
+push por colisão possível com a passada especialistas-disciplina).
+CLS local (layout-shift, 1440/768/390): antes 0,006/0,207/0,188;
+depois 0,000/0,000/0,000. Causa: linha do tempo e texto da fonte
+nasciam vazios e o main.js preenchia após a primeira pintura,
+deslocando ata e nota de margem. Correção de raiz: os cinco marcos
+e o texto da fonte pré-renderizados no HTML com o mesmo conteúdo
+que o main.js gera, sem esconder conteúdo; identidade ata pautada
+intacta. Regressão: `tests/regressao-cls-trilho-vazio.test.js`
+(incluída na suíte). Suíte local 17 pass. Overflow 0, console limpo
+nos 3 viewports; screenshot tablet olhado.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Pré-render do mesmo conteúdo; identidade ata pautada intacta no screenshot. |
+| AUD-02 Layout visual | PASSA | Screenshot 768 olhado; overflow 0 nos 3 viewports, sem sobreposição/corte. |
+| AUD-03 UX/responsivo | PASSA | CLS re-medido 1440/768/390 = 0; formulário/fluxo inalterados. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS 0,006/0,207/0,188 → 0,000/0,000/0,000. |
+| AUD-05 Front-end/console | PASSA | Console limpo nos 3 viewports; nenhum JS alterado. |
+| AUD-06 Back-end/dados/segurança | PASSA | Servidor/dados inalterados; suíte 17 pass com isolamento multi-tenant. |
+| AUD-07 Full-stack | PASSA | Obrigações derivadas renderizadas na medição; suíte HTTP verde. |
+| AUD-08 Arsenal/referências | PASSA | Estado inicial pré-renderizado (web.dev CLS) no bloco que deslocava, com regressão. |
+| AUD-09 Cético independente | PASSA | Re-medição pós-correção: CLS 0 nos 3 viewports, overflow 0, console 0. |
