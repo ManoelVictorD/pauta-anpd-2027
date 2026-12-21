@@ -1,0 +1,23 @@
+{
+  "name": "pauta-anpd-2027",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SaaS multi-tenant que traduz os seis circuitos deliberativos da ANPD e a Agenda Regulatória 2027-2028 em obrigações por perfil, prazo, responsável e trilha de prova.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/pauta.test.js tests/servidor.test.js",
+    "test:coverage": "node --experimental-test-coverage --test tests/pauta.test.js tests/servidor.test.js",
+    "lint": "node scripts/lint.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "mutation": "node scripts/mutation-check.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "format-check": "node scripts/format-check.mjs",
+    "qa:visual": "node scripts/qa-visual.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

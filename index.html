@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pauta ANPD 2027: a pauta regulatória virando tarefa com prazo</title>
+<meta name="description" content="SaaS multi-tenant que traduz os seis circuitos deliberativos da ANPD e a Agenda Regulatória 2027-2028 em obrigações por perfil, prazo, responsável e trilha de prova.">
+<meta name="theme-color" content="#1d2a1e">
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="icon" href="public/icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="pular" href="#conteúdo">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <div class="cabecalho-inner">
+    <p class="folha">Folha de pauta · registro público comentado · dezembro de 2026</p>
+    <h1>Pauta ANPD <span>2027</span></h1>
+    <p class="subtitulo">Seis circuitos deliberativos abertos em 14 e 15/12/2026. Agenda Regulatória 2027-2028 com 17 ações. Encerramentos entre 22/12/2026 e 13/01/2027. Aqui a pauta vira obrigação por perfil, com prazo, responsável e prova.</p>
+    <div class="carimbos" aria-label="Resumo da fonte">
+      <span class="carimbo">6 circuitos</span>
+      <span class="carimbo">17 ações na agenda</span>
+      <span class="carimbo carimbo-vermelho">encerra até 13/01/2027</span>
+    </div>
+  </div>
+</header>
+<main id="conteúdo" class="grade">
+  <aside class="trilho" aria-labelledby="trilho-titulo">
+    <h2 id="trilho-titulo">Linha do tempo</h2>
+    <ol class="linha" id="linha-tempo"></ol>
+    <section class="nota-margem" aria-labelledby="fonte-titulo">
+      <h3 id="fonte-titulo">Fonte e limite</h3>
+      <p id="fonte-texto"></p>
+    </section>
+  </aside>
+  <div class="ata">
+    <section aria-labelledby="perfil-titulo" class="bloco">
+      <h2 id="perfil-titulo"><span class="numero">01</span> Quem é a sua empresa nesta pauta</h2>
+      <form id="form-perfil">
+        <label>Setor
+          <select id="setor" name="setor"></select>
+        </label>
+        <fieldset>
+          <legend>Características que mudam a relevância</legend>
+          <label class="caixa"><input type="checkbox" id="dadosSensiveis"> Trata dados sensíveis</label>
+          <label class="caixa"><input type="checkbox" id="usaIA"> Usa IA Aplicada em produto ou operação</label>
+          <label class="caixa"><input type="checkbox" id="dadosCriancas"> Trata dados de crianças e adolescentes</label>
+          <label class="caixa"><input type="checkbox" id="compartilhaDados"> Compartilha dados com terceiros</label>
+        </fieldset>
+        <button type="submit" class="botao botao-forte">Derivar obrigações</button>
+        <p class="estado" id="estado-perfil" role="status"></p>
+      </form>
+    </section>
+    <section aria-labelledby="obrigacoes-titulo" class="bloco">
+      <h2 id="obrigacoes-titulo"><span class="numero">02</span> Obrigações derivadas</h2>
+      <div class="resumo" id="resumo" aria-live="polite"></div>
+      <div class="tabela-rolagem">
+        <table>
+          <caption>Uma linha por circuito, ordenada pelo prazo mais proximo. Prazo sem confirmação na fonte aparece marcado.</caption>
+          <thead><tr><th scope="col">Circuito</th><th scope="col">Relevância</th><th scope="col">Prazo</th><th scope="col">Responsável sugerido</th><th scope="col">Ação</th><th scope="col">Virar tarefa</th></tr></thead>
+          <tbody id="corpo-obrigacoes"></tbody>
+        </table>
+      </div>
+      <p class="vazio" id="vazio-obrigacoes" hidden>Nenhuma obrigação derivada ainda. Preencha o perfil acima.</p>
+      <div class="acoes">
+        <button type="button" class="botao" id="exportar-csv">Exportar CSV</button>
+        <button type="button" class="botao" id="exportar-json">Exportar prova em JSON</button>
+      </div>
+    </section>
+    <section aria-labelledby="tarefas-titulo" class="bloco">
+      <h2 id="tarefas-titulo"><span class="numero">03</span> Tarefas da empresa fictícia de demonstração</h2>
+      <p class="explica">Na demonstração pública as tarefas ficam neste navegador. No servidor multi-tenant elas vivem isoladas por empresa, com papéis e trilha encadeada por hash.</p>
+      <div id="alertas" aria-live="polite"></div>
+      <ul class="tarefas" id="lista-tarefas"></ul>
+      <p class="vazio" id="vazio-tarefas">Nenhuma tarefa ainda. Transforme uma obrigação acima em tarefa.</p>
+      <form id="form-tarefa">
+        <label>Título da tarefa <input id="tarefa-título" required minlength="4" maxlength="180" placeholder="Ex.: registrar contribuição na agenda"></label>
+        <label>Prazo <input id="tarefa-prazo" type="date" required value="2027-01-13"></label>
+        <label>Responsável <input id="tarefa-responsável" maxlength="80" placeholder="Nome ou area"></label>
+        <button type="submit" class="botao botao-forte">Adicionar tarefa</button>
+        <p class="estado" id="estado-tarefa" role="status"></p>
+      </form>
+    </section>
+    <section aria-labelledby="trilha-titulo" class="bloco">
+      <h2 id="trilha-titulo"><span class="numero">04</span> Trilha de prova</h2>
+      <ol class="trilha" id="lista-trilha"></ol>
+      <p class="vazio" id="vazio-trilha">A trilha nasce com a primeira ação registrada.</p>
+    </section>
+  </div>
+</main>
+<footer class="rodape">
+  <p>Pauta ANPD 2027, código aberto MIT. Produto de organização regulatória: não é parecer jurídico, não fala pela ANPD e não promete resultado de fiscalização. Confira a fonte oficial antes de decidir.</p>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

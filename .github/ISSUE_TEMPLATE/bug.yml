@@ -1,0 +1,9 @@
+name: Defeito
+description: Algo não funciona como descrito
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição e passos para reproduzir
+    validations:
+      required: true

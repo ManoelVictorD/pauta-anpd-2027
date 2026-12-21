@@ -1,0 +1,9 @@
+name: Melhoria
+description: Proposta com dor real e fonte quando for fato regulatório
+body:
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Dor, proposta e fonte com data
+    validations:
+      required: true
