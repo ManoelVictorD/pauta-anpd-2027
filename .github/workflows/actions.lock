@@ -14,6 +14,8 @@ workflows:
         - 'aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25'
         - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
+        - 'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec'
+        - 'SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
@@ -27,9 +29,14 @@ workflows:
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         - 'ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5'
         - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
+    '.github/workflows/mutacao.yml':
+        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+        - 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020'
     '.github/workflows/secret-scan.yml':
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         - 'gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e'
+        - 'trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71'
+    '.github/workflows/uptime.yml': []
     '.github/workflows/zap.yml':
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         - 'zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25'
@@ -124,3 +131,18 @@ dependencies:
         commit: 'sha1-de8ad967d3548d44ef623df22cf95c3b0baf8b25'
         owner_id: 6716868
         repo_id: 245374268
+    'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec':
+        ref: 'v5.0.1'
+        commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'
+        owner_id: 44036562
+        repo_id: 476372928
+    'SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f':
+        ref: 'v1.3.2'
+        commit: 'sha1-ba6de6cc0565af1f42295590380973573297e31f'
+        owner_id: 69326764
+        repo_id: 1062160583
+    'trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71':
+        ref: 'v3.100.1'
+        commit: 'sha1-4ef51f69ca6347aaa76a5e64a87eac9c0c909f71'
+        owner_id: 79229934
+        repo_id: 77726177

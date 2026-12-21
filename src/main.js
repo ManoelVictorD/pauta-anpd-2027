@@ -61,6 +61,7 @@ function perfilAtual() {
 }
 
 function renderObrigacoes() {
+  $("carregando-obrigacoes").hidden = true;
   const corpo = $("corpo-obrigacoes");
   corpo.replaceChildren();
   $("vazio-obrigacoes").hidden = obrigacoes.length > 0;
@@ -159,6 +160,9 @@ function iniciar() {
     setor.append(opcao);
   }
   renderLinhaTempo();
+  // Estado carregando visivel ate a primeira derivacao terminar, sem
+  // deslocar o layout: o aviso ocupa a linha do resumo.
+  $("carregando-obrigacoes").hidden = false;
   obrigacoes = derivarObrigacoes(perfilAtual(), CIRCUITOS_SEMENTE, hoje);
   renderObrigacoes();
   renderTarefas();

@@ -1,0 +1,37 @@
+# Uptime do Pages da Pauta ANPD 2027 (baseline A28, gratuito): check
+# agendado de hora em hora; falha abre uma issue de alerta, sem duplicar.
+name: Monitoramento (uptime)
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  issues: write
+jobs:
+  uptime:
+    name: Uptime (Pages ao vivo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Health-check do site publicado
+        run: |
+          code=$(curl -s -o /tmp/pauta.html -w "%{http_code}" --max-time 15 https://manoelvictord.github.io/pauta-anpd-2027/)
+          echo "Pages: HTTP $code"
+          test "$code" = "200"
+          grep -q "Pauta ANPD" /tmp/pauta.html
+          grep -q "Content-Security-Policy" /tmp/pauta.html
+          echo "uptime OK: 200 com titulo e CSP"
+      - name: Abrir issue de alerta se caiu
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          titulo="Monitoramento: Pauta ANPD 2027 fora do ar"
+          abertas=$(gh issue list --repo "$GITHUB_REPOSITORY" --search "$titulo in:title state:open" --json number --jq 'length')
+          if [ "$abertas" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "O health-check horario do Pages falhou. Ver o run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Fechar quando o site voltar."
+          fi

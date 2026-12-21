@@ -1,1 +1,9 @@
+# CODEOWNERS da Pauta ANPD 2027 (baseline A70): workflows e pastas de
+# agente sao superficie de seguranca e passam pelo dono do repo.
 * @ManoelVictorD
+/.github/workflows/ @ManoelVictorD
+/.github/CODEOWNERS @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD

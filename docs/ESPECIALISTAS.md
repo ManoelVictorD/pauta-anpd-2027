@@ -1,12 +1,31 @@
-# Verificação especializada
+# Especialistas por disciplina da Pauta ANPD 2027
 
-- LGPD e regulação: fonte com data, tema não confirmado marcado, aviso de
-  que não é parecer jurídico.
-- Cybersecurity: isolamento multi-tenant, papéis, CSP, limite de corpo e de
-  requisições, CSV seguro, trilha com hash, sem segredo em código.
-- Engenharia: domínio puro, testes de unidade e HTTP adversarial, fuzz,
-  mutação dirigida, frescor com falha ao vencer, orçamento de performance.
-- Design e acessibilidade: identidade de ata pautada, foco visível, alvos de
-  44 px, tabela com legenda e cabeçalhos, movimento reduzido respeitado.
-- Produto: dor real de dezembro de 2026, diferenciação registrada e limites
-  honestos no README.
+Verificacao de 21/12/2026 amarrada ao HEAD publicado: cada disciplina
+com veredito e evidencia na mesma linha, na cadeia referencia, decisao
+e evidencia. N/A somente por superficie inexistente, com o motivo.
+
+| Especialista | Disciplina | Veredito | Evidencia |
+|---|---|---|---|
+| ESP-01 | Produto e requisitos | PASSA | dor datada de dezembro de 2026 e fonte com validade em `docs/PRODUTO.md`, frescor reprovando vencimento em `scripts/check-frescor.mjs` |
+| ESP-02 | Arquitetura de software | PASSA | nucleo puro `src/lib/pauta.js` compartilhado entre interface e servidor, decisao em `docs/ARQUITETURA.md` |
+| ESP-03 | UX, UI e design system | PASSA | identidade de ata pautada com tokens em `src/styles.css`, estados carregando, vazio e erro testados no QA visual |
+| ESP-04 | Front-end | PASSA | `src/main.js` sem monolito e sem innerHTML, CSP no HTML, console silencioso no gate visual |
+| ESP-05 | Back-end e API | PASSA | contrato em `docs/API.md` reconciliado com o codigo, isolamento e papeis provados em `tests/servidor.test.js` |
+| ESP-06 | Dados e BI | PASSA | dicionario em `docs/DICIONARIO-DE-DADOS.md`, trilha encadeada por hash e exportacao de prova por tenant |
+| ESP-07 | Mobile e PWA | PASSA | manifest e service worker em `public/`, matriz de larguras com celular e paisagens no QA visual |
+| ESP-08 | Desktop | N/A | sem aplicativo desktop: superficie inexistente, produto web com servidor local |
+| ESP-09 | IoT e embarcados | N/A | sem firmware nem hardware: superficie inexistente |
+| ESP-10 | Cloud, DevOps e SRE | PASSA | workflows por SHA com actions.lock, Pages publicado, uptime horario, SLO em `docs/SLO.md` e rollback em `docs/ROLLBACK.md` |
+| ESP-11 | Seguranca ofensiva | PASSA | HTTP adversarial na suite, canario A49 plantado sem acesso, `docs/TESTE-ADVERSARIO.md` |
+| ESP-12 | Seguranca defensiva e AppSec | PASSA | CodeQL, Semgrep, Gitleaks, TruffleHog, Trivy, Socket e ZAP no CI, corrida de arquivo corrigida em `scripts/format-check.mjs` |
+| ESP-13 | Privacidade, LGPD e governanca de IA Aplicada | PASSA | minimizacao por tenant, purga so admin, aviso de nao ser parecer juridico em `PRIVACY.md` |
+| ESP-14 | QA e testes | PASSA | unidade, HTTP adversarial, fuzz, mutacao com break, injecao de falha de rede e QA visual executaveis |
+| ESP-15 | Performance | PASSA | budget de bytes gzip medido e reprovando estouro em `scripts/perf-budget.mjs` |
+| ESP-16 | Acessibilidade | PASSA | axe com 0 criticas ou serias na matriz de larguras, foco visivel e alvos de 44 px |
+| ESP-17 | Codigo limpo e higiene | PASSA | lint, format-check, typecheck de contratos, coverage com threshold e mutacao agendada no CI |
+| ESP-18 | Documentacao e DX | PASSA | README, THREAT-MODEL com catalogo A57 a A64, matriz de testes e limites honestos |
+| ESP-19 | Release e supply chain | PASSA | SBOM CycloneDX, Dependabot npm e actions com cooldown, dependency review e Socket |
+| ESP-20 | Observabilidade e incidente | PASSA | trilha de auditoria por tenant, uptime com issue de alerta e plano em `docs/INCIDENT-RESPONSE.md` |
+| ESP-21 | Dados, ML e IA Aplicada | N/A | sem modelo nem ML no produto: superficie inexistente, `docs/MODEL-CARD.md` registra o limite |
+
+Nenhuma disciplina aplicavel ficou sem veredito nesta passada.

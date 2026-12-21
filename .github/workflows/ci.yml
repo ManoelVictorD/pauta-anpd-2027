@@ -30,7 +30,9 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run lint
+      - run: npm run typecheck
       - run: npm test
+      - run: npm run test:coverage
       - run: npm run format-check
       - run: npm run perf-budget
       - run: npm audit --audit-level=high
@@ -152,3 +154,39 @@ jobs:
           name: capturas-matriz-larguras
           path: /tmp/pauta-qa
           retention-days: 30
+  dependency-review:
+    name: Dependency review (PRs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Dependency review (HIGH/CRITICAL bloqueiam o PR)
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+  socket:
+    name: Socket.dev (analise comportamental)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      # Socket Firewall gratuito (A47): intercepta a instalacao e
+      # bloqueia pacote malicioso antes de entrar no runner.
+      - name: Socket Firewall (free)
+        uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall-free
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Instalar dependencias sob o firewall
+        run: sfw npm ci --ignore-scripts

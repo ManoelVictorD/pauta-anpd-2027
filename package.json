@@ -9,8 +9,8 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
-    "test": "node --test tests/pauta.test.js tests/servidor.test.js",
-    "test:coverage": "node --experimental-test-coverage --test tests/pauta.test.js tests/servidor.test.js",
+    "test": "node --test tests/pauta.test.js tests/servidor.test.js tests/rede-inventario.test.js",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-lines=90 --test-coverage-branches=79 --test-coverage-functions=90 --test tests/pauta.test.js tests/servidor.test.js tests/rede-inventario.test.js",
     "lint": "node scripts/lint.mjs",
     "fuzz": "node scripts/fuzz.mjs",
     "mutation": "node scripts/mutation-check.mjs",
@@ -18,7 +18,8 @@
     "check:frescor": "node scripts/check-frescor.mjs",
     "format-check": "node scripts/format-check.mjs",
     "qa:visual": "node scripts/qa-visual.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "typecheck": "node scripts/typecheck.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",
