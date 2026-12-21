@@ -1,32 +1,154 @@
+# CI da Pauta ANPD 2027 (elevacao 21/12/2026).
+# SaaS multi-tenant em Node puro (src/server.mjs) + demonstracao Pages.
+# Actions pinadas por SHA e travadas em actions.lock (job lockfile).
+# Gates: qualidade, fuzz/mutacao/frescor, Trivy, Semgrep, SBOM,
+# QA visual (axe + matriz de larguras) e actions.lock.
 name: CI
 on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   qualidade:
     name: lint + testes + build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          node-version: 24
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm test
       - run: npm run format-check
       - run: npm run perf-budget
+      - run: npm audit --audit-level=high
       - run: npm run build
   fuzz-mutacao:
     name: fuzz + mutacao + frescor
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          node-version: 24
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - run: npm ci --ignore-scripts
       - run: npm run fuzz
       - run: npm run mutation
       - run: npm run check:frescor
+  trivy:
+    name: Trivy (arquivos + lockfiles)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Trivy fs (CRITICAL/HIGH bloqueiam)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+          format: table
+  semgrep:
+    name: Semgrep (SAST)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Instalar Semgrep pinado
+        run: pipx install semgrep==1.188.0
+      - name: Semgrep (ERROR bloqueia) com SARIF
+        run: semgrep scan --config auto --severity ERROR --error --sarif --output semgrep.sarif --exclude node_modules --exclude dist --exclude package-lock.json --exclude coverage
+      - name: Enviar SARIF ao code scanning
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          sarif_file: semgrep.sarif
+  sbom:
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Gerar SBOM CycloneDX
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - name: Publicar SBOM como artefato
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          retention-days: 90
+  lockfile:
+    name: Verificar actions.lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Instalar gh actions-lock pinado
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verificar actions.lock
+        run: gh actions-lock --verify
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  qa-visual:
+    name: QA visual (axe + matriz de larguras)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Confirmar Chrome do runner
+        run: google-chrome --version || chromium --version || chromium-browser --version
+      - name: QA visual (matriz 320-1920 + paisagens, axe, console silencioso)
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node scripts/qa-visual.mjs /tmp/pauta-qa
+      - name: Publicar capturas da matriz
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: capturas-matriz-larguras
+          path: /tmp/pauta-qa
+          retention-days: 30

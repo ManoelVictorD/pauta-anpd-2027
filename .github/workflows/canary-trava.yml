@@ -1,15 +1,26 @@
+# Trava do canario A49: URL https plantada em README e THREAT-MODEL,
+# conferida por leitura, nunca acessada.
 name: Canario A49
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   canario:
     name: URL do canario presente (README + THREAT-MODEL)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Conferir presenca sem acessar a URL
         run: |
           grep -Eq 'https://[a-z0-9.-]*canarytokens\.[a-z]+' README.md

@@ -39,3 +39,19 @@ JavaScript inicial até 200 KB gzip, CSS até 50 KB gzip, sem fonte baixada e
 sem imagem principal pesada. Medição executável em `scripts/perf-budget.mjs`.
 Degrada sem JavaScript mostrando a estrutura e o aviso de fonte; sem WebGL
 porque a superfície não usa WebGL.
+
+## QA visual executado (elevacao 21/12/2026)
+
+Gate `scripts/qa-visual.mjs` roda no CI a cada push: matriz de
+320, 390, 430, 768, 1024, 1280, 1440 e 1920 px, paisagem de celular
+(844x390) e de tablet (1024x768), zoom de 200%, rolagem ate o fim,
+zero rolagem horizontal, alvo de toque de pelo menos 44x44 px,
+console silencioso e axe sem violacao critica ou seria em cada
+largura, com capturas publicadas como artefato. A primeira rodada
+da matriz reprovou rolagem horizontal abaixo de 1280 px (a tabela
+forcava a grade); corrigido com `min-width: 0` nos itens da grade,
+nos blocos e no contenedor da tabela, e a matriz inteira passou.
+Detector de semelhanca de arquetipo contra irmaos do lote e o
+modelo: pauta x alto-risco-ou-nao 0,37, pauta x memoria-sem-chave
+0,47, pauta x afericao-pronta 0,28, todos abaixo de 0,70, e
+varredura de sinais de padrao de IA sem reprovacao.

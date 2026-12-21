@@ -1,0 +1,21 @@
+# Regras do ZAP baseline da Pauta ANPD 2027 (elevacao 21/12/2026).
+# IGNORE somente para header que o GitHub Pages nao permite definir.
+# Compensacao: CSP estrita via meta no index.html e por header no
+# servidor multi-tenant, conteudo publico estatico sem credencial,
+# sem dado sensivel em cache. HIGH continua reprovando no gate
+# scripts/zap-check.mjs e fail_action reprova alerta nao listado.
+10015	IGNORE	(Cache-control: Pages sem header; conteudo publico estatico)
+10020	IGNORE	(Anti-clickjacking: Pages sem header; sem sessao nem acao sensivel na demo)
+10021	IGNORE	(X-Content-Type-Options: Pages sem header)
+10027	IGNORE	(Comentario suspeito: falso positivo pt-BR; codigo publico)
+10035	IGNORE	(HSTS: Pages serve HTTPS; header nao configuravel)
+10038	IGNORE	(CSP header: CSP entregue via meta no HTML)
+10049	IGNORE	(Cacheable: conteudo publico estatico)
+10050	IGNORE	(Retrieved from cache: Pages/CDN publico)
+10055	IGNORE	(CSP fallback: frame-ancestors nao vale em meta; servidor manda por header)
+10063	IGNORE	(Permissions-Policy: Pages sem header)
+10096	IGNORE	(Timestamp: timestamp publico de asset estatico)
+10098	IGNORE	(Cross-domain: asset publico do proprio Pages, sem credencial)
+10109	IGNORE	(Modern Web Application: informativo, demo estatica sem sessao)
+90004	IGNORE	(COEP: Pages sem header)
+90005	IGNORE	(COOP: Pages sem header)

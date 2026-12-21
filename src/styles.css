@@ -37,7 +37,8 @@ h1 span{color:var(--carimbo)}
 .nota-margem h3{margin:.1rem 0 .5rem;font-family:var(--serif)}
 .nota-margem p{margin:0;font-size:.92rem}
 .ata{display:grid;gap:2rem;min-width:0}
-.bloco{background:rgba(255,253,246,.72);border:1px solid var(--linha);padding:1.3rem;box-shadow:6px 6px 0 rgba(29,42,30,.08)}
+.grade>*{min-width:0}
+.bloco{background:rgba(255,253,246,.72);border:1px solid var(--linha);padding:1.3rem;box-shadow:6px 6px 0 rgba(29,42,30,.08);min-width:0}
 .numero{font-family:var(--mono);background:var(--tinta);color:var(--marcador);padding:.15rem .5rem;border-radius:3px;font-size:1rem;vertical-align:middle}
 form{display:grid;gap:1rem}
 label{display:grid;gap:.35rem;font-weight:600}
@@ -56,7 +57,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--v
 .botao-pequeno{min-height:44px;padding:.4rem .8rem;box-shadow:2px 2px 0 var(--tinta)}
 .estado{min-height:1.4em;margin:0;color:var(--verde);font-weight:600}
 .resumo{background:linear-gradient(transparent 62%,rgba(232,197,71,.55) 62%);padding:.4rem .2rem;font-weight:600}
-.tabela-rolagem{overflow-x:auto}
+.tabela-rolagem{overflow-x:auto;max-width:100%;min-width:0}
 table{border-collapse:collapse;width:100%;min-width:760px}
 caption{text-align:left;font-size:.9rem;color:var(--tinta-suave);padding:.5rem 0}
 th,td{border-bottom:1px solid var(--linha);padding:.65rem .6rem;text-align:left;vertical-align:top}
