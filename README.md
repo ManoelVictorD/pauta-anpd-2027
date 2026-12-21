@@ -6,6 +6,8 @@ exportável.
 
 **Demonstração:** https://manoelvictord.github.io/pauta-anpd-2027/
 
+![Folha de pauta da Pauta ANPD 2027 no computador](public/screenshots/pauta-desktop.jpg)
+
 ## A dor
 
 Entre 14 e 15/12/2026 o Conselho Diretor da ANPD abriu seis circuitos
