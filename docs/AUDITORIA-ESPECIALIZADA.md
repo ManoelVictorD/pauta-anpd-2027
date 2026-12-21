@@ -36,7 +36,7 @@ entrou nesta correcao; o restante ja estava contemplado e foi conferido.
 | Falha de rede e API sombra A132 | injecao repetivel e inventario reconciliado | `tests/rede-inventario.test.js` | inserido agora |
 | Catalogo A57 a A64 | matriz viva no modelo de ameacas | `THREAT-MODEL.md` | inserido agora |
 
-## Auditoria especializada 2026-12-21 — CLS (AUD-04, Frente F)
+## Auditoria especializada 2026-12-21: CLS (AUD-04, Frente F)
 
 HEAD base relido ao vivo e snapshot sincronizado:
 `eda43198b3efc00138e6bafff6c71f127371b128` (relido de novo antes do
