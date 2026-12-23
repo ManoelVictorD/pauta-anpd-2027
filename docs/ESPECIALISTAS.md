@@ -31,3 +31,12 @@ e evidencia. N/A somente por superficie inexistente, com o motivo.
 | ESP-21 | Dados, ML e IA Aplicada | N/A | sem modelo nem ML no produto: superficie inexistente, `docs/MODEL-CARD.md` registra o limite |
 
 Nenhuma disciplina aplicavel ficou sem veredito nesta passada.
+
+## ESP-20, runbook no detector endurecido (2026-12-23)
+
+Veredito: aprovado após correção. O `docs/RUNBOOK.md` foi completado
+na passada especialistas ESP-15 a ESP-21 de 2026-12-23 com os cinco
+temas de operação, subida, saúde, diagnóstico, rollback e escalação,
+com comandos e caminhos reais desta stack, preservando o conteúdo
+válido anterior. Verificação local pela função `runbook_operacao_ok`
+do detector endurecido antes do push, sem tema faltante.
