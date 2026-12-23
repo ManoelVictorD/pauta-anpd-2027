@@ -85,6 +85,9 @@ test("injecao de falha de rede: latencia, corte e timeout com retry limitado", a
       demorado.close();
     }
   } finally {
+    // close() sozinho mantem conexoes keep-alive abertas e o fetch
+    // reusaria o socket, fingindo sucesso com o servidor fora do ar.
+    servidor.closeAllConnections();
     servidor.close();
   }
   // Corte: servidor fora do ar vira erro visivel apos o retry limitado.

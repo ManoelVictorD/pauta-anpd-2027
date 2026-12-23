@@ -97,3 +97,38 @@ th{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spaci
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Cores forcadas (ESP-16): relevancia alta, media e baixa, tarefa concluida e alerta nao dependem so da cor do carimbo; relevancia se distingue por borda e peso, concluida por risco no texto. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input[type="button"], input[type="submit"] {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link, .pular { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+  .bloco, .caixa, .folha, .resumo, .tarefa { background: Canvas;
+    color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
+  .botao, .botao-forte, .botao-pequeno { background: ButtonFace;
+    color: ButtonText; border: 1px solid ButtonText; }
+  .alerta { border: 2px solid Highlight; font-weight: bold; }
+  .carregando { border: 1px dashed GrayText; }
+  .vazio { border: 1px dashed CanvasText; }
+  .relevancia { border: 1px solid CanvasText; }
+  .relevancia-alta { border: 2px solid Highlight; font-weight: bold; }
+  .relevancia-media { border: 1px dashed CanvasText; }
+  .relevancia-baixa { border: 1px solid CanvasText; }
+  .tarefa-concluida { font-weight: bold; text-decoration: line-through; }
+  .carimbo, .carimbo-vermelho, .selo, .estado { border: 1px solid CanvasText;
+    font-weight: bold; }
+  .trilho { background: Canvas; border: 1px solid CanvasText; }
+  th, td { border: 1px solid CanvasText; }
+}
