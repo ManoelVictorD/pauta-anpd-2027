@@ -40,3 +40,7 @@ temas de operação, subida, saúde, diagnóstico, rollback e escalação,
 com comandos e caminhos reais desta stack, preservando o conteúdo
 válido anterior. Verificação local pela função `runbook_operacao_ok`
 do detector endurecido antes do push, sem tema faltante.
+
+## ESP-01 Produto: passada de 27/12/2026
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `d7a29ca9ef55` (`d7a29ca9ef557fc0dd585ecf684811d24f9300d7`) e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo G da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: feature toggles com ciclo de vida ou N/A nomeado justificado por superfície, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 em cada classe obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados com valores estimados próprios deste repo, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável e teste de porta falsa com hipótese, limiar definido antes, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
