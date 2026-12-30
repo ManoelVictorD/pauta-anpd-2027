@@ -146,6 +146,9 @@ export function criarServidor(estado = criarEstado()) {
     try {
       const url = new URL(req.url, "http://localhost");
       const caminho = decodeURIComponent(url.pathname);
+      if (!["GET", "HEAD", "POST", "PATCH", "DELETE"].includes(req.method)) {
+        return erro(res, 405, "metodo_nao_permitido");
+      }
       if (!caminho.startsWith("/api/")) {
         if (req.method !== "GET" && req.method !== "HEAD") return erro(res, 405, "metodo_nao_permitido");
         return servirEstatico(req, res, caminho);

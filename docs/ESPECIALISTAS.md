@@ -44,3 +44,18 @@ do detector endurecido antes do push, sem tema faltante.
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `d7a29ca9ef55` (`d7a29ca9ef557fc0dd585ecf684811d24f9300d7`) e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo G da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: feature toggles com ciclo de vida ou N/A nomeado justificado por superfície, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 em cada classe obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados com valores estimados próprios deste repo, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável e teste de porta falsa com hipótese, limiar definido antes, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada ESP-08 a ESP-14 de 2026-12-30 (13:30, frente A, práticas A196)
+
+Base relida no remoto antes da edição: `3d2d25a1f125849bfa14aaaa5ca344498bc312e1`. ESP-10 PASSA em `docs/SLO.md` com alvo interno e queima em
+janelas longa e curta da demonstração e de `/api/saude`. ESP-11
+PASSA em `tests/metodo-http-a196.test.js`: método alternativo,
+inventado e sobrescrita de método recusados sem executar escrita
+nem vazar leitura, e leitor sem escrita. ESP-13 PASSA em
+`PRIVACY.md` sobre itens, tarefas e trilha por tenant após a purga
+e nas exportações. ESP-14 PASSA em `tests/pares-a196.test.js`,
+pares de setor e sinais do perfil, incluído nos scripts de teste
+do `package.json`. ESP-08 N/A: sem aplicativo desktop para macOS.
+ESP-09 N/A: sem dispositivo. ESP-12 N/A: nenhuma vulnerabilidade
+confirmada própria registrada até esta base.
+Sem declaração de conformidade integral da frota.
