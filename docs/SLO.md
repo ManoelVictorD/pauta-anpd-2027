@@ -19,3 +19,12 @@ recuperada não disparar e falha nova não esperar. Cada disparo
 registra precisão, cobertura, tempo de detecção e tempo de rearme,
 relidos na rotação de especialistas. Método: Google SRE Workbook,
 capítulo 5, Alerting on SLOs.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Chamado somente com a demonstracao ou a API fora do ar, ou prazo de
+obrigacao exibido errado a ponto de induzir perda de prazo, com
+acao imediata disponivel (republicar, corrigir a correspondencia,
+reverter) e empresa acompanhando a pauta naquele periodo. Sonda
+isolada vira tarefa priorizada: chamado por ruido faz o alerta de
+prazo errado, o que de fato gera autuacao, perder forca.

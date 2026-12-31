@@ -210,6 +210,7 @@ function iniciar() {
     registrar("exportação.json", "prova exportada");
   });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    // Sem service worker a folha segue online; falha nao bloqueia.
     navigator.serviceWorker.register("public/sw.js").catch(() => {});
   }
 }

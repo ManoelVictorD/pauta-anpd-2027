@@ -59,3 +59,25 @@ do `package.json`. ESP-08 N/A: sem aplicativo desktop para macOS.
 ESP-09 N/A: sem dispositivo. ESP-12 N/A: nenhuma vulnerabilidade
 confirmada própria registrada até esta base.
 Sem declaração de conformidade integral da frota.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+Prazo regulatorio perdido vira autuacao: a pauta da ANPD virando
+tarefa com responsavel e trilha de prova e o que este SaaS entrega.
+Matriz conferida nesta passada:
+
+| Pratica | Veredito | Evidencia |
+| --- | --- | --- |
+| ESP-15 imagem responsiva | N/A | busca por img, picture, fundo raster e new Image sem imagem de conteudo; captura da folha vive no README |
+| ESP-16 titulo por vista | PASSA | index.html intitula a pauta regulatoria virando tarefa com prazo; folha unica |
+| ESP-17 excecao nao ignorada | PASSA | registro do service worker justificado no lugar; arquivo ilegivel do check-links idem |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com token da API sem valor real; .env ja protegido no .gitignore |
+| ESP-19 revisao de dependencia | PASSA | dependency review so em pull_request, fail-on-severity high, action fixada por SHA |
+| ESP-20 alerta acionavel | PASSA | criterio de chamado proprio em docs/SLO.md para a demonstracao e a API |
+| ESP-21 esquema de dados de modelo | N/A | sem treino, inferencia ou biblioteca de modelo; obrigacao nasce de regra sobre a pauta publicada |
+
+O token da API aparece no exemplo apenas pelo nome, porque exemplo
+com valor vira credencial vazada esperando copia. As obrigacoes por
+perfil de empresa saem de correspondencia escrita entre item da
+pauta e dever correspondente, sem modelo aprendendo prazo por
+conta propria.
